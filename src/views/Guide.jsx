@@ -16,10 +16,15 @@ export default function Guide() {
       <p className="mt-2 text-slate-600">{t('guide.subtitle')}</p>
 
       <div className="mt-8 space-y-4">
-        {steps.map((step) => (
-          <div key={step.title} className="card p-6">
-            <h2 className="mb-2 text-base font-semibold text-ink">{step.title}</h2>
-            <p className="text-sm leading-relaxed text-slate-600">{step.body}</p>
+        {steps.map((step, i) => (
+          <div key={step.title} className="card group flex gap-4 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-periwinkle-200 hover:shadow-[0_12px_32px_-16px_rgba(110,99,242,0.35)]">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-periwinkle-50 text-sm font-bold text-periwinkle-700">
+              {i + 1}
+            </div>
+            <div>
+              <h2 className="mb-2 text-base font-semibold text-ink">{step.title.replace(/^\d+\.\s*/, '')}</h2>
+              <p className="text-sm leading-relaxed text-slate-600">{step.body}</p>
+            </div>
           </div>
         ))}
       </div>

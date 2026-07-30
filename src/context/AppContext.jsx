@@ -14,11 +14,7 @@ export function AppProvider({ children }) {
     saveState(state)
   }, [state])
 
-  const setLanguage = useCallback((lang) => {
-    setState((prev) => ({ ...prev, language: lang }))
-  }, [])
-
-  const t = useCallback((path) => translate(state.language, path), [state.language])
+  const t = useCallback((path) => translate(path), [])
 
   const navigate = useCallback((nextView, moduleId = null) => {
     setActiveModuleId(moduleId)
@@ -51,8 +47,6 @@ export function AppProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      language: state.language,
-      setLanguage,
       t,
       view,
       activeModuleId,
@@ -67,10 +61,8 @@ export function AppProvider({ children }) {
       allComplete,
     }),
     [
-      state.language,
       state.completedModules,
       state.certificateName,
-      setLanguage,
       t,
       view,
       activeModuleId,

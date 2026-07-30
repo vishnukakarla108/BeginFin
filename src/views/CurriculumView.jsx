@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { ChevronDown, CircleCheck, ArrowLeft } from 'lucide-react'
 import { useApp } from '../context/AppContext'
-import { curriculum, getModuleContent } from '../data/curriculum'
+import { curriculum } from '../data/curriculum'
 import ModuleIcon from '../components/IconMap'
 
 export default function CurriculumView() {
-  const { t, language, navigate, completedModules } = useApp()
+  const { t, navigate, completedModules } = useApp()
   const [openId, setOpenId] = useState(curriculum[0]?.id ?? null)
 
   return (
@@ -24,43 +24,42 @@ export default function CurriculumView() {
 
       <div className="mt-8 flex flex-col gap-3">
         {curriculum.map((mod, index) => {
-          const content = getModuleContent(mod, language)
           const isOpen = openId === mod.id
           const isComplete = Boolean(completedModules[mod.id])
 
           return (
-            <div key={mod.id} className="card overflow-hidden">
+            <div key={mod.id} className={`card overflow-hidden transition-colors ${isOpen ? 'border-periwinkle-200' : ''}`}>
               <button
                 type="button"
                 onClick={() => setOpenId(isOpen ? null : mod.id)}
                 className="flex w-full items-center gap-4 p-5 text-left"
                 aria-expanded={isOpen}
               >
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100">
-                  <ModuleIcon name={mod.icon} className="h-5 w-5 text-ink" />
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-periwinkle-50">
+                  <ModuleIcon name={mod.icon} className="h-5 w-5 text-periwinkle-700" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-periwinkle-500">
                     {t('dashboard.moduleLabel')} {index + 1}
                   </p>
-                  <h3 className="text-base font-semibold text-ink">{content.title}</h3>
+                  <h3 className="text-base font-semibold text-ink">{mod.title}</h3>
                 </div>
-                {isComplete && <CircleCheck className="h-5 w-5 flex-shrink-0 text-emerald-600" />}
+                {isComplete && <CircleCheck className="h-5 w-5 flex-shrink-0 text-periwinkle-600" />}
                 <ChevronDown
-                  className={`h-5 w-5 flex-shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                  className={`h-5 w-5 flex-shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-periwinkle-600' : ''}`}
                 />
               </button>
 
               {isOpen && (
-                <div className="border-t border-slate-200 px-5 pb-5 pt-4">
-                  <p className="mb-4 text-sm leading-relaxed text-slate-600">{content.description}</p>
+                <div className="animate-fade-up border-t border-ink/[0.06] px-5 pb-5 pt-4">
+                  <p className="mb-4 text-sm leading-relaxed text-slate-600">{mod.description}</p>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
                     {t('curriculum.subtopics')}
                   </p>
                   <ul className="mb-4 grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
-                    {content.subtopics.map((sub) => (
+                    {mod.subtopics.map((sub) => (
                       <li key={sub} className="flex items-center gap-2 text-sm text-slate-700">
-                        <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-slate-400" />
+                        <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-periwinkle-400" />
                         {sub}
                       </li>
                     ))}

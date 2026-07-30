@@ -1,7 +1,6 @@
-const STORAGE_KEY = 'beginfin.state.v1'
+const STORAGE_KEY = 'beginfin.state.v2'
 
 const defaultState = {
-  language: 'en',
   completedModules: {}, // { [moduleId]: { score, total, completedAt } }
   certificateName: '',
 }
